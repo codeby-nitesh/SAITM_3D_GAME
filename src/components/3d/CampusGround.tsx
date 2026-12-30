@@ -541,15 +541,15 @@ export const CampusGround: React.FC = () => {
             <meshStandardMaterial color="#1e3a8a" metalness={0.75} roughness={0.2} />
           </mesh>
           <mesh position={[0, 6.25, 0.35]}>
-            <sphereGeometry args={[0.26, 10, 10]} />
+            <sphereGeometry args={[0.28, 10, 10]} />
             <meshStandardMaterial
               color={isNight ? '#fef08a' : '#e2e8f0'}
               emissive="#f59e0b"
-              emissiveIntensity={isNight ? 2.4 : 0.05}
+              emissiveIntensity={isNight ? 3.0 : 0.05}
             />
           </mesh>
-          {isNight && idx % 3 === 0 && (
-            <pointLight position={[0, 6.0, 0]} color="#fde68a" intensity={18} distance={26} decay={2} />
+          {isNight && idx % 2 === 0 && (
+            <pointLight position={[0, 6.0, 0]} color="#fde68a" intensity={28} distance={38} decay={1.6} />
           )}
         </group>
       ))}

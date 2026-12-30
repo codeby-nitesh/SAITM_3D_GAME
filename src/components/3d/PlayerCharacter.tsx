@@ -16,6 +16,8 @@ export const PlayerCharacter: React.FC = () => {
   const character = useGameStore((s) => s.character);
   const screen = useGameStore((s) => s.screen);
   const activeModal = useGameStore((s) => s.activeModal);
+  const timeOfDay = useGameStore((s) => s.timeOfDay);
+  const isNight = timeOfDay < 6.0 || timeOfDay > 18.2;
 
   // Articulated anatomical rig refs (realistic human joints!)
   const rootRef = useRef<THREE.Group>(null);
@@ -592,6 +594,9 @@ export const PlayerCharacter: React.FC = () => {
 
   return (
     <group ref={rootRef} position={useGameStore.getState().playerPos}>
+      {/* Gentle night visibility light around player so campus & NPCs stay crystal clear at night */}
+      {isNight && <pointLight position={[0, 2.8, 0]} color="#fff7ed" intensity={8} distance={20} decay={1.6} />}
+
       {/* Realistic Soft Ground Contact Shadow */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.035, 0]}>
         <circleGeometry args={[0.48, 20]} />

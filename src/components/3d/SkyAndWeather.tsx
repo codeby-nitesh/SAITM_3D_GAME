@@ -66,7 +66,8 @@ export const SkyAndWeather: React.FC = () => {
 
     const sky = new THREE.Color();
     if (night) {
-      sky.set('#081024');
+      // Crisp moonlit twilight-indigo night sky (clear & atmospheric, never pitch-black)
+      sky.set('#1a2b52');
     } else if (isGolden) {
       sky.set('#f97316').lerp(new THREE.Color('#3b82f6'), daylight * 0.65);
     } else {
@@ -76,25 +77,25 @@ export const SkyAndWeather: React.FC = () => {
     if (weather === 'cloudy') {
       sky.lerp(new THREE.Color('#64748b'), 0.45);
     } else if (weather === 'rainy') {
-      sky.lerp(new THREE.Color('#334155'), 0.68);
+      sky.lerp(new THREE.Color('#334155'), 0.55);
     }
 
     const sColor = night
-      ? '#93c5fd'
+      ? '#dbeafe'
       : isGolden
       ? '#fdba74'
       : '#fffbeb';
 
-    let sInt = night ? 0.32 : 0.45 + daylight * 1.45;
-    if (weather === 'cloudy') sInt *= 0.65;
-    if (weather === 'rainy') sInt *= 0.42;
+    let sInt = night ? 1.05 : 0.65 + daylight * 1.35;
+    if (weather === 'cloudy') sInt *= 0.75;
+    if (weather === 'rainy') sInt *= 0.6;
 
-    const aInt = night ? 0.28 : weather === 'rainy' ? 0.45 : 0.55 + daylight * 0.25;
+    const aInt = night ? 0.98 : weather === 'rainy' ? 0.65 : 0.65 + daylight * 0.25;
 
     return {
       skyColor: sky.getStyle(),
-      fogColor: sky.clone().lerp(new THREE.Color('#cbd5e1'), night ? 0.05 : 0.22).getStyle(),
-      sunPos: [sunX, Math.max(18, Math.abs(sunY)), sunZ] as [number, number, number],
+      fogColor: sky.clone().lerp(new THREE.Color('#94a3b8'), night ? 0.16 : 0.22).getStyle(),
+      sunPos: [sunX, Math.max(28, Math.abs(sunY)), sunZ] as [number, number, number],
       sunColor: sColor,
       sunIntensity: sInt,
       ambientIntensity: aInt,
@@ -136,10 +137,12 @@ export const SkyAndWeather: React.FC = () => {
 
   return (
     <>
-      <fog attach="fog" args={[fogColor, 75, weather === 'rainy' ? 165 : 235]} />
+      <fog attach="fog" args={[fogColor, isNight ? 105 : 80, weather === 'rainy' ? 185 : 275]} />
       <hemisphereLight
-        args={[isNight ? '#1e3a8a' : '#dbeafe', isNight ? '#0f172a' : '#3f6212', ambientIntensity]}
+        args={[isNight ? '#8ab4ff' : '#dbeafe', isNight ? '#3d4f6e' : '#3f6212', ambientIntensity]}
       />
+      {/* Soft moonlit fill light at night so shadows never crush into pitch black */}
+      {isNight && <ambientLight color="#b8d0ff" intensity={0.45} />}
       <directionalLight
         ref={sunRef}
         position={sunPos}
